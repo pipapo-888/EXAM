@@ -2,6 +2,7 @@
 
 #include <iostream>
 #include <algorithm>
+#include <sstream>
 
 bigint::bigint() : _num("0")
 {
@@ -21,7 +22,7 @@ bigint::bigint(unsigned int num)
 
 bigint::bigint(const bigint &obj) : _num(obj._num) {}
 
-bigint &bigint::operator=(const bigint& obj)
+bigint &bigint::operator=(const bigint &obj)
 {
 	if (this == &obj)
 		return *this;
@@ -29,6 +30,41 @@ bigint &bigint::operator=(const bigint& obj)
 	_num = obj._num;
 	return *this;
 }
+
+bool bigint::operator==(const bigint &obj) const
+{
+	return (_num == obj._num);
+}
+
+bool bigint::operator!=(const bigint &obj) const
+{
+	return !(_num == obj._num);
+}
+
+bool bigint::operator<(const bigint &obj) const
+{
+	if (_num.size() != obj._num.size())
+		return _num.size() < obj._num.size();
+	return _num < obj._num;
+}
+
+bool bigint::operator<=(const bigint &obj) const
+{
+	if (_num.size() != obj._num.size())
+		return _num.size() < obj._num.size();
+	return _num <= obj._num;
+}
+
+bool bigint::operator>(const bigint &obj) const
+{
+	return obj < *this;
+}
+
+bool bigint::operator>=(const bigint &obj) const
+{
+	return obj <= *this;
+}
+
 
 
 bigint &bigint::operator+=(const bigint &obj)
@@ -49,7 +85,8 @@ bigint &bigint::operator+=(const bigint &obj)
 		carry = sum / 10;
 		sum %= 10;
 		result.push_back(sum + '0');
-		i--;j--;
+		i--;
+		j--;
 	}
 
 	std::reverse(result.begin(), result.end());
@@ -62,7 +99,7 @@ bigint bigint::operator+(const bigint &obj) const
 	bigint tmp(*this);
 
 	tmp += obj;
-	
+
 	return tmp;
 }
 
@@ -113,15 +150,26 @@ bigint bigint::operator>>(const int n) const
 	return tmp;
 }
 
+unsigned int ft_toint(const std::string &str)
+{
+	std::stringstream ss(str);
+	unsigned int num;
+	ss >> num;
 
+	return num;
+}
 
-
+bigint &bigint::operator>>=(const bigint &obj)
+{
+	unsigned int n = ft_toint(obj._num);
+	*this >>= n;
+	return *this;
+}
 
 std::string bigint::getNum() const
 {
 	return _num;
 }
-
 
 bigint::~bigint() {}
 

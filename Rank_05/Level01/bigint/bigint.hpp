@@ -13,7 +13,17 @@ public:
 	bigint();
 	bigint(unsigned int num);
 	bigint(const bigint &obj);
+	
 	bigint &operator=(const bigint &obj);
+	
+	bool operator==(const bigint &obj) const;
+	bool operator!=(const bigint &obj) const;
+
+	bool operator<(const bigint &obj) const;
+	bool operator<=(const bigint &obj) const;
+	bool operator>(const bigint &obj) const;
+	bool operator>=(const bigint &obj) const;
+	
 
 	bigint &operator+=(const bigint &obj);
 	bigint operator+(const bigint &obj) const;
