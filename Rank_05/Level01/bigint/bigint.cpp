@@ -79,6 +79,44 @@ bigint bigint::operator++(int)
 	return tmp;
 }
 
+bigint &bigint::operator<<=(const int n)
+{
+	if (_num == "0")
+		return *this;
+	for (int i = 0; i < n; i++)
+		_num.push_back('0');
+	return *this;
+}
+
+bigint bigint::operator<<(const int n) const
+{
+	bigint tmp(*this);
+	tmp <<= n;
+	return tmp;
+}
+
+bigint &bigint::operator>>=(const int n)
+{
+	int len = _num.size();
+
+	if (n >= len)
+		_num = "0";
+	else
+		_num.erase(_num.size() - n, n);
+	return *this;
+}
+
+bigint bigint::operator>>(const int n) const
+{
+	bigint tmp(*this);
+	tmp >>= n;
+	return tmp;
+}
+
+
+
+
+
 std::string bigint::getNum() const
 {
 	return _num;

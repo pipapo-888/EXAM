@@ -21,6 +21,16 @@ public:
 	bigint &operator++();
 	bigint operator++(int);
 
+	bigint &operator<<=(const int n);
+	bigint operator<<(const int n) const;
+	bigint &operator>>=(const int n);
+	bigint operator>>(const int n) const;
+
+	bigint &operator<<=(const bigint& obj);
+	bigint operator<<(const bigint& obj) const;
+	bigint &operator>>=(const bigint& obj);
+	bigint operator>>(const bigint& obj) const;
+
 	std::string getNum() const;
 
 	~bigint();
