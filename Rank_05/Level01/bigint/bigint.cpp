@@ -1,6 +1,7 @@
 #include "bigint.hpp"
 
 #include <iostream>
+#include <algorithm>
 
 bigint::bigint() : _num("0")
 {
@@ -19,6 +20,64 @@ bigint::bigint(unsigned int num)
 }
 
 bigint::bigint(const bigint &obj) : _num(obj._num) {}
+
+bigint &bigint::operator=(const bigint& obj)
+{
+	if (this == &obj)
+		return *this;
+
+	_num = obj._num;
+	return *this;
+}
+
+
+bigint &bigint::operator+=(const bigint &obj)
+{
+	std::string result;
+	int carry = 0;
+
+	int i = _num.size() - 1;
+	int j = obj._num.size() - 1;
+
+	while (i >= 0 || j >= 0 || carry)
+	{
+		int sum = carry;
+		if (i >= 0)
+			sum += _num.at(i) - '0';
+		if (j >= 0)
+			sum += obj._num.at(j) - '0';
+		carry = sum / 10;
+		sum %= 10;
+		result.push_back(sum + '0');
+		i--;j--;
+	}
+
+	std::reverse(result.begin(), result.end());
+	_num = result;
+	return *this;
+}
+
+bigint bigint::operator+(const bigint &obj) const
+{
+	bigint tmp(*this);
+
+	tmp += obj;
+	
+	return tmp;
+}
+
+bigint &bigint::operator++()
+{
+	*this += bigint(1);
+	return *this;
+}
+
+bigint bigint::operator++(int)
+{
+	bigint tmp(*this);
+	*this += bigint(1);
+	return tmp;
+}
 
 std::string bigint::getNum() const
 {
