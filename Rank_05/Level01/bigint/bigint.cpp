@@ -153,7 +153,7 @@ bigint bigint::operator>>(const int n) const
 unsigned int ft_toint(const std::string &str)
 {
 	std::stringstream ss(str);
-	unsigned int num;
+	unsigned int num = 0;
 	ss >> num;
 
 	return num;
