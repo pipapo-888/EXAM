@@ -37,7 +37,6 @@ public:
 	vect2 operator--(int);
 	vect2 &operator--();
 
-
 	~vect2();
 };
 
